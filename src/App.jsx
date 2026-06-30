@@ -1,122 +1,155 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const API_KEY = import.meta.env.VITE_NPS_API_KEY;
+
+const App = () => {
+  const [park, setPark] = useState(null);
+  const [banList, setBanList] = useState(() => {
+    const saved = localStorage.getItem('basecamp-banlist');
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [history, setHistory] = useState(() => {
+    const saved = localStorage.getItem('basecamp-history');
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('basecamp-banlist', JSON.stringify(banList));
+  }, [banList]);
+
+  useEffect(() => {
+    localStorage.setItem('basecamp-history', JSON.stringify(history));
+  }, [history]);
+
+  const discoverPark = async () => {
+    setLoading(true);
+    let validPark = null;
+
+    while (!validPark) {
+      const randomStart = Math.floor(Math.random() * 470);
+      const response = await fetch(
+        `https://developer.nps.gov/api/v1/parks?limit=1&start=${randomStart}&api_key=${API_KEY}`
+      );
+      const json = await response.json();
+      const candidate = json.data[0];
+
+      if (!candidate) continue;
+
+      const isBanned =
+        banList.includes(candidate.states) ||
+        (candidate.activities[0] && banList.includes(candidate.activities[0].name));
+
+      if (!isBanned && candidate.images && candidate.images.length > 0) {
+        validPark = candidate;
+      }
+    }
+
+    setPark(validPark);
+    setHistory((prev) => [...prev, validPark]);
+    setLoading(false);
+  };
+
+  const toggleBan = (attribute) => {
+    if (banList.includes(attribute)) {
+      setBanList(banList.filter((item) => item !== attribute));
+    } else {
+      setBanList([...banList, attribute]);
+    }
+  };
+
+  const clearHistory = () => {
+    setHistory([]);
+  };
+
+  const viewHistoryPark = (p) => {
+    setPark(p);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="App">
+      <h1>🏔️ BaseCamp</h1>
+      <p>Your journey to discovering America's national parks starts here.</p>
 
-      <div className="ticks"></div>
+      <button className="discover-btn" onClick={discoverPark} disabled={loading}>
+        {loading ? "Searching..." : "Discover a Park 🔍"}
+      </button>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <div className="ban-list-container">
+        <h3>🚫 Ban List</h3>
+        {banList.length === 0 ? (
+          <p className="empty-ban">No banned attributes yet. Click a state or activity below to ban it!</p>
+        ) : (
+          <div className="ban-list">
+            {banList.map((item, index) => (
+              <span key={index} className="ban-chip" onClick={() => toggleBan(item)}>
+                {item} ✕
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {park && (
+        <div className="park-card">
+          <img
+            src={park.images[0].url}
+            alt={park.images[0].altText || park.fullName}
+            className="park-image"
+          />
+          <h2>{park.fullName}</h2>
+          <p className="park-description">{park.description}</p>
+          <div className="attributes">
+            <span
+              className={`attribute-chip ${banList.includes(park.states) ? 'banned' : ''}`}
+              onClick={() => toggleBan(park.states)}
+            >
+              📍 {park.states}
+            </span>
+            {park.activities[0] && (
+              <span
+                className={`attribute-chip ${banList.includes(park.activities[0].name) ? 'banned' : ''}`}
+                onClick={() => toggleBan(park.activities[0].name)}
+              >
+                🎯 {park.activities[0].name}
+              </span>
+            )}
+            <span className="attribute-chip static">
+              💵 {park.entranceFees[0] ? `$${park.entranceFees[0].cost}` : 'Free'}
+            </span>
+          </div>
+          {park.latitude && park.longitude && (
+            
+            <a className="map-link"
+              href={`https://www.google.com/maps?q=${park.latitude},${park.longitude}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              🗺️ View on Map
+            </a>
+          )}
+        </div>
+      )}
+
+      {history.length > 0 && (
+        <div className="history-container">
+          <div className="history-header">
+            <h3>📜 Your Discovery History ({history.length})</h3>
+            <button className="clear-btn" onClick={clearHistory}>Clear</button>
+          </div>
+          <div className="history-list">
+            {history.map((p, index) => (
+              <div key={index} className="history-item" onClick={() => viewHistoryPark(p)}>
+                <img src={p.images[0].url} alt={p.fullName} className="history-thumb" />
+                <p>{p.fullName}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
-export default App
+export default App;
