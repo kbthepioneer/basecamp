@@ -211,3 +211,155 @@ h1 {
 .history-item:hover {
   transform: scale(1.05);
 }
+
+.nav-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  background-color: #243d28;
+  color: #a8c4a2;
+  border: 2px solid #243d28;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background-color: #7fb069;
+  color: #1b2e1f;
+  border-color: #7fb069;
+}
+
+.tab-btn:hover {
+  border-color: #7fb069;
+}
+
+.dashboard {
+  text-align: center;
+}
+
+.stats-container {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.stat-card {
+  background-color: #243d28;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  min-width: 140px;
+}
+
+.stat-card h3 {
+  font-size: 2rem;
+  color: #7fb069;
+  margin: 0 0 4px 0;
+}
+
+.stat-card p {
+  font-size: 0.85rem;
+  color: #a8c4a2;
+  margin: 0;
+}
+
+.filters-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #243d28;
+  background-color: #243d28;
+  color: white;
+  width: 300px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #7fb069;
+}
+
+.state-filter {
+  padding: 10px 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 2px solid #243d28;
+  background-color: #243d28;
+  color: white;
+  outline: none;
+  cursor: pointer;
+}
+
+.state-filter:focus {
+  border-color: #7fb069;
+}
+
+.results-count {
+  color: #a8c4a2;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.loading-text {
+  color: #7fb069;
+  font-size: 1.1rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.parks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.parks-table th {
+  background-color: #243d28;
+  color: #7fb069;
+  padding: 12px;
+  text-align: left;
+}
+
+.parks-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #243d28;
+  color: #d4e4d0;
+  text-align: left;
+}
+
+.parks-table tr:hover {
+  background-color: #243d28;
+}
+
+.park-name {
+  font-weight: 600;
+  color: white !important;
+}
+
+.park-link {
+  color: #7fb069;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.park-link:hover {
+  text-decoration: underline;
+}
