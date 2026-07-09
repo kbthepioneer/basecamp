@@ -1,8 +1,8 @@
-# Web Development Project 4 - BaseCamp 🏔️
+# Web Development Project 5 - BaseCamp Dashboard
 
 Submitted by: **Kevin Bayona-Galindo**
 
-This web app: **BaseCamp is a national park discovery app powered by the National Park Service API. Users can randomly discover parks, view photos, descriptions, states, activities, and entrance fees. Users can ban attributes to filter future results, and their history and ban list persist across sessions using localStorage.**
+This web app: **BaseCamp is a two-feature national parks app powered by the NPS API. The Discover tab lets users randomly explore parks with a ban list and discovery history. The Dashboard tab displays a data dashboard of 50 national parks with summary statistics, a search bar, and a state filter.**
 
 Time spent: **3** hours spent in total
 
@@ -10,47 +10,47 @@ Time spent: **3** hours spent in total
 
 The following **required** functionality is completed:
 
-- [x] **A Discover button creates a new API fetch request and displays at least three attributes and an image**
-  - [x] A photo of the park is displayed
-  - [x] Park name, description, state, activity, and entrance fee are displayed
-  - [x] Attributes match the displayed image
-- [x] **Only one result is viewable at a time**
-- [x] **API call results appear random to the user**
-- [x] **Clicking on a displayed attribute adds it to the ban list**
-  - [x] State is clickable and adds to ban list
-  - [x] Activity is clickable and adds to ban list
-  - [x] Clicking a ban list item removes it
-  - [x] Banned attributes prevent future results with that attribute
+- [x] **The site has a dashboard displaying a list of data fetched using an API call**
+  - [x] The dashboard displays at least 10 unique items, one per row
+  - [x] The dashboard includes at least two features in each row
+- [x] **The useEffect() React hook and async/await syntax are used**
+- [x] **The app dashboard includes at least three summary statistics**
+  - [x] Total number of parks
+  - [x] Number of free entry parks
+  - [x] Number of states covered
+  - [x] Average activities per park
+- [x] **A search bar allows the user to search for an item in the fetched data**
+  - [x] The search bar correctly filters items in the list
+  - [x] The list dynamically updates as the user types
+- [x] **An additional filter allows the user to restrict displayed items by category**
+  - [x] State dropdown filter restricts items by state
+  - [x] The dashboard list dynamically updates as the filter is adjusted
 
 The following **optional** features are implemented:
 
-- [x] Multiple types of attributes are clickable (state AND activity)
-- [x] Users can see a stored history of previously viewed parks
-  - [x] History updates each time Discover is clicked
-  - [x] Clicking a history thumbnail re-displays that park
+- [x] Multiple filters can be applied simultaneously (search + state filter)
 
 The following **additional** features are implemented:
 
-* [x] Ban list and history persist across page refreshes using localStorage
-* [x] "View on Map" button opens the park in Google Maps
-* [x] Clear history button to reset discovery history
-* [x] Park counter showing total parks discovered
+* [x] Integrated with the existing BaseCamp Discover tab for a full park exploration experience
+* [x] Visit link on each row opens the official NPS park page
+* [x] Results count updates dynamically as filters are applied
 
 ## Video Walkthrough
 
 Here's a walkthrough of implemented required features:
 
-<img src='YOUR_GIF_LINK_HERE' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+<img src='https://github.com/user-attachments/assets/70c92acb-b30b-474a-a715-1b708d62460b' title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
 GIF created with ScreenToGif
 
 ## Notes
 
-The main challenge was implementing the ban list filtering logic inside the fetch loop — using a while loop to keep fetching until a non-banned park was found. Also learned how to use localStorage with React's useState initializer function to persist state across sessions.
+The main challenge was integrating the Dashboard as a second view inside the existing BaseCamp app without breaking the Discover tab's state. Used conditional rendering with a view state variable to switch between the two tabs cleanly.
 
 ## License
 
-    Copyright 2026 Kevin Bayona
+    Copyright 2026 Kevin Bayona-Galindo
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
