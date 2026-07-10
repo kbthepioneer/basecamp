@@ -1,8 +1,8 @@
-# Web Development Project 5 - BaseCamp Dashboard
+# Web Development Project 6 - BaseCamp Dashboard Part 2
 
 Submitted by: **Kevin Bayona-Galindo**
 
-This web app: **BaseCamp is a two-feature national parks app powered by the NPS API. The Discover tab lets users randomly explore parks with a ban list and discovery history. The Dashboard tab displays a data dashboard of 50 national parks with summary statistics, a search bar, and a state filter.**
+This web app: **BaseCamp is a full national parks discovery and data dashboard app powered by the NPS API. Features include a random park discoverer with ban list, a data dashboard with charts and filters, and a detail view for each park with React Router navigation.**
 
 Time spent: **3** hours spent in total
 
@@ -10,43 +10,37 @@ Time spent: **3** hours spent in total
 
 The following **required** functionality is completed:
 
-- [x] **The site has a dashboard displaying a list of data fetched using an API call**
-  - [x] The dashboard displays at least 10 unique items, one per row
-  - [x] The dashboard includes at least two features in each row
-- [x] **The useEffect() React hook and async/await syntax are used**
-- [x] **The app dashboard includes at least three summary statistics**
-  - [x] Total number of parks
-  - [x] Number of free entry parks
-  - [x] Number of states covered
-  - [x] Average activities per park
-- [x] **A search bar allows the user to search for an item in the fetched data**
-  - [x] The search bar correctly filters items in the list
-  - [x] The list dynamically updates as the user types
-- [x] **An additional filter allows the user to restrict displayed items by category**
-  - [x] State dropdown filter restricts items by state
-  - [x] The dashboard list dynamically updates as the filter is adjusted
+- [x] **Clicking on an item in the list view displays more details about it**
+  - [x] Clicking on a park row navigates to the detail view
+  - [x] Detail view includes extra information not in the dashboard (hours, contact, all activities, fees)
+  - [x] The same header/nav is displayed in detail view
+  - [x] Each detail view has a unique direct link (e.g. /park/yose)
+- [x] **The app includes at least two unique charts**
+  - [x] Bar chart showing top 10 parks by number of activities
+  - [x] Pie chart showing free vs paid entry parks
 
 The following **optional** features are implemented:
 
-- [x] Multiple filters can be applied simultaneously (search + state filter)
+- [x] Dashboard includes summary statistics and filter descriptions
 
 The following **additional** features are implemented:
 
-* [x] Integrated with the existing BaseCamp Discover tab for a full park exploration experience
-* [x] Visit link on each row opens the official NPS park page
-* [x] Results count updates dynamically as filters are applied
+* [x] React Router with dynamic routes for each park using park code
+* [x] Back button on detail page returns to dashboard
+* [x] All 474 NPS managed sites displayed in dashboard
+* [x] Recharts library used for data visualizations
 
 ## Video Walkthrough
 
 Here's a walkthrough of implemented required features:
 
-<img src='https://github.com/user-attachments/assets/70c92acb-b30b-474a-a715-1b708d62460b' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+<img src='https://github.com/user-attachments/assets/49da420b-b7a5-4a41-9d3c-b929266e2237' title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
 GIF created with ScreenToGif
 
 ## Notes
 
-The main challenge was integrating the Dashboard as a second view inside the existing BaseCamp app without breaking the Discover tab's state. Used conditional rendering with a view state variable to switch between the two tabs cleanly.
+The main challenge was setting up React Router alongside the existing tab navigation system. Solved it by wrapping the entire app in BrowserRouter and separating MainApp from the router wrapper component.
 
 ## License
 
