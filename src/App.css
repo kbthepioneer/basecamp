@@ -363,3 +363,133 @@ h1 {
 .park-link:hover {
   text-decoration: underline;
 }
+
+.clickable-row {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.clickable-row:hover {
+  background-color: #2d5a3d !important;
+}
+
+.charts-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.chart-box {
+  background-color: #243d28;
+  border-radius: 12px;
+  padding: 1.5rem;
+  flex: 1;
+  min-width: 300px;
+}
+
+.chart-box h3 {
+  color: #7fb069;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.park-detail {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: left;
+}
+
+.back-btn {
+  background-color: #243d28;
+  color: #7fb069;
+  border: 1.5px solid #7fb069;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.back-btn:hover {
+  background-color: #7fb069;
+  color: #1b2e1f;
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.detail-title {
+  color: #7fb069;
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.detail-state {
+  color: #a8c4a2;
+  margin-bottom: 1rem;
+}
+
+.detail-description {
+  color: #d4e4d0;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.detail-card {
+  background-color: #243d28;
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.detail-card h3 {
+  color: #7fb069;
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+}
+
+.detail-card p {
+  color: #d4e4d0;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.fee-desc {
+  color: #a8c4a2 !important;
+  font-size: 0.8rem !important;
+}
+
+.activities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.activity-tag {
+  background-color: #1b2e1f;
+  color: #7fb069;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+.detail-loading {
+  text-align: center;
+  padding: 4rem;
+  color: #7fb069;
+  font-size: 1.2rem;
+}

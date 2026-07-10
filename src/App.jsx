@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import './App.css';
 import Dashboard from './Dashboard';
+import ParkDetail from './ParkDetail';
 
 const API_KEY = import.meta.env.VITE_NPS_API_KEY;
 
-const App = () => {
+const MainApp = () => {
   const [park, setPark] = useState(null);
   const [banList, setBanList] = useState(() => {
     const saved = localStorage.getItem('basecamp-banlist');
@@ -16,6 +18,7 @@ const App = () => {
   });
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState('discover');
+  const navigate = useNavigate();
 
   useEffect(() => {
     localStorage.setItem('basecamp-banlist', JSON.stringify(banList));
@@ -77,13 +80,13 @@ const App = () => {
       <div className="nav-tabs">
         <button
           className={`tab-btn ${view === 'discover' ? 'active' : ''}`}
-          onClick={() => setView('discover')}
+          onClick={() => { setView('discover'); navigate('/'); }}
         >
           🔍 Discover
         </button>
         <button
           className={`tab-btn ${view === 'dashboard' ? 'active' : ''}`}
-          onClick={() => setView('dashboard')}
+          onClick={() => { setView('dashboard'); navigate('/'); }}
         >
           📊 Dashboard
         </button>
@@ -173,6 +176,17 @@ const App = () => {
       )}
     </div>
   );
-}
+};
+
+const App = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainApp />} />
+        <Route path="/park/:parkCode" element={<ParkDetail />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
 
 export default App;

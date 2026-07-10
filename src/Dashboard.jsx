@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Charts from './Charts';
 
 const API_KEY = import.meta.env.VITE_NPS_API_KEY;
 
@@ -7,11 +9,12 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [searchInput, setSearchInput] = useState('');
   const [stateFilter, setStateFilter] = useState('');
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchParks = async () => {
       const response = await fetch(
-        `https://developer.nps.gov/api/v1/parks?limit=50&api_key=${API_KEY}`
+        `https://developer.nps.gov/api/v1/parks?limit=500&api_key=${API_KEY}`
       );
       const json = await response.json();
       setParks(json.data);
@@ -28,7 +31,9 @@ const Dashboard = () => {
   });
 
   const totalParks = parks.length;
-  const freeParks = parks.filter(p => p.entranceFees.length === 0 || p.entranceFees[0]?.cost === '0.0000').length;
+  const freeParks = parks.filter(p =>
+    p.entranceFees.length === 0 || p.entranceFees[0]?.cost === '0.0000'
+  ).length;
   const uniqueStates = [...new Set(parks.flatMap(p => p.states.split(',')))].sort();
   const avgActivities = parks.length > 0
     ? (parks.reduce((sum, p) => sum + p.activities.length, 0) / parks.length).toFixed(1)
@@ -57,6 +62,8 @@ const Dashboard = () => {
           <p>Avg Activities Per Park</p>
         </div>
       </div>
+
+      <Charts parks={parks} />
 
       <div className="filters-container">
         <input
@@ -95,7 +102,11 @@ const Dashboard = () => {
             </thead>
             <tbody>
               {filteredParks.map((park) => (
-                <tr key={park.id}>
+                <tr
+                  key={park.id}
+                  className="clickable-row"
+                  onClick={() => navigate(`/park/${park.parkCode}`)}
+                >
                   <td className="park-name">{park.fullName}</td>
                   <td>{park.states}</td>
                   <td>
@@ -110,6 +121,7 @@ const Dashboard = () => {
                       target="_blank"
                       rel="noreferrer"
                       className="park-link"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       Visit →
                     </a>
