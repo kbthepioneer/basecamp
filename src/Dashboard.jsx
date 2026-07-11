@@ -9,6 +9,7 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [searchInput, setSearchInput] = useState('');
   const [stateFilter, setStateFilter] = useState('');
+  const [activeChart, setActiveChart] = useState('bar');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -63,7 +64,26 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <Charts parks={parks} />
+      <div className="chart-insight">
+        <p>🌲 <strong>Did you know?</strong> Over 75% of NPS sites are free to enter! The parks with the most activities tend to be larger wilderness areas. Use the state filter to explore parks near you, or search for a specific park by name.</p>
+      </div>
+
+      <div className="chart-toggle">
+        <button
+          className={`toggle-btn ${activeChart === 'bar' ? 'active' : ''}`}
+          onClick={() => setActiveChart('bar')}
+        >
+          🏆 Activities Chart
+        </button>
+        <button
+          className={`toggle-btn ${activeChart === 'pie' ? 'active' : ''}`}
+          onClick={() => setActiveChart('pie')}
+        >
+          💵 Fee Chart
+        </button>
+      </div>
+
+      <Charts parks={parks} activeChart={activeChart} />
 
       <div className="filters-container">
         <input

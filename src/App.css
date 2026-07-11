@@ -493,3 +493,43 @@ h1 {
   color: #7fb069;
   font-size: 1.2rem;
 }
+
+.chart-insight {
+  background-color: #243d28;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  text-align: left;
+  color: #d4e4d0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.chart-toggle {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.toggle-btn {
+  background-color: #243d28;
+  color: #a8c4a2;
+  border: 2px solid #243d28;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.active {
+  background-color: #7fb069;
+  color: #1b2e1f;
+  border-color: #7fb069;
+}
+
+.toggle-btn:hover {
+  border-color: #7fb069;
+}
