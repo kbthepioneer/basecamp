@@ -22,6 +22,8 @@ The following **required** functionality is completed:
 The following **optional** features are implemented:
 
 - [x] Dashboard includes summary statistics and filter descriptions
+- [x] Users can toggle between different data visualizations
+- [x] Dashboard contains a "Did you know?" insight explaining the data
 
 The following **additional** features are implemented:
 
@@ -30,11 +32,12 @@ The following **additional** features are implemented:
 * [x] All 474 NPS managed sites displayed in dashboard
 * [x] Recharts library used for data visualizations
 
+
 ## Video Walkthrough
 
 Here's a walkthrough of implemented required features:
 
-<img src='https://github.com/user-attachments/assets/49da420b-b7a5-4a41-9d3c-b929266e2237' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+<img src='https://github.com/user-attachments/assets/918f4da2-957e-4072-ac3a-756a8fd86e37' title='Video Walkthrough' width='' alt='Video Walkthrough' />
 
 GIF created with ScreenToGif
 
